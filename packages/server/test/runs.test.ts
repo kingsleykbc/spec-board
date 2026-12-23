@@ -423,7 +423,7 @@ describe('stored rules that fail the checks', () => {
     const { m, spawned } = manager('plain');
     const err = await m.start(entry, 'run', 'T-001').catch((e: unknown) => e);
     expect(err).toBeInstanceOf(NotApprovedError);
-    expect((err as Error).message).toMatch(/specboard init/);
+    expect((err as Error).message).toMatch(/specboard -- init/);
     expect(spawned).toEqual([]);
     expect(events).toEqual([]);
     await expect(fs.access(path.join(entry.root, 'marker.txt'))).rejects.toThrow();

@@ -28,7 +28,7 @@ describe('plugin mode', () => {
       vi.mocked(api.health).mockReturnValue(answer);
       await loadMode();
       expect(isPluginMode()).toBe(false);
-      expect(initHint('/p')).toBe('Run `specboard init` in a terminal. Until Spec Board is published, run it from the Spec Board repo as `npm run specboard -- init "/p"`.');
+      expect(initHint('/p')).toBe('Run `npm run specboard -- init "/p"` from your copy of the Spec Board repo.');
       expect(allowHint('/p')).toContain('npm run specboard -- allow "<rule>" "/p"');
     }
   });

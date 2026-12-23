@@ -179,7 +179,7 @@ specs_in_git: true
 
 - **`test_command`** is the command a run uses to check its work. A run uses exactly this command and nothing else. Without it, the run skips tests and its log says "No test command is set up". A background run is refused the command until it is on the approved list. The board's notice offers the rule to add.
 - **`commits`** is `true` unless you set `false`. With `false`, or with no git repo, a run makes no commits. Each log lists the files changed instead.
-- **`specs_in_git`** is the setup answer to "Keep the specs in git?". With `true`, Claude also commits `.specboard/` in a commit of its own (never in a code commit). With `false`, `.specboard/` stays on this machine and is hidden from git. Left out, nothing changes: no board commits. See [.specboard and git](getting-started.md#specboard-and-git).
+- **`specs_in_git`** is the setup answer to "Keep the specs in git?". With `true`, Claude also commits `.specboard/` in a commit of its own (never in a code commit). With `false`, `.specboard/` stays on this machine and is hidden from git. Left out, nothing changes: no board commits. See [.specboard and git](project-setup.md#specboard-and-git).
 
 ## Open questions
 

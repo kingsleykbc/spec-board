@@ -1,6 +1,7 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { composeStories } from '@storybook/react-vite';
+import type { Spec } from '@specboard/core';
 import { ApiError } from '@/api/client';
 import { recipeSpec } from '@/fixtures/recipeBox';
 import { OFFLINE_TOAST } from '@/state/actions';
@@ -10,14 +11,16 @@ const { Empty } = composeStories(stories);
 
 afterEach(cleanup);
 
-function setup(over: { down?: boolean; createSpec?: ReturnType<typeof vi.fn>; refresh?: ReturnType<typeof vi.fn> } = {}) {
+type CreateSpec = (pid: string, body: { title: string }) => Promise<{ spec: Spec }>;
+
+function setup(over: { down?: boolean; createSpec?: Mock<CreateSpec>; refresh?: Mock<() => Promise<void>> } = {}) {
   const created = { ...recipeSpec('T-107'), id: 'T-109', title: 'Nutrition info' };
   const props = {
     pid: 'p1',
     nextId: 'T-109',
-    client: { createSpec: over.createSpec ?? vi.fn(async () => ({ spec: created })) },
+    client: { createSpec: over.createSpec ?? vi.fn<CreateSpec>(async () => ({ spec: created })) },
     toast: vi.fn(),
-    refresh: over.refresh ?? vi.fn(async () => undefined),
+    refresh: over.refresh ?? vi.fn(async (): Promise<void> => undefined),
     onWriteUp: vi.fn(async () => undefined),
     onClose: vi.fn(),
     down: over.down ?? false,
@@ -68,7 +71,7 @@ describe('AddSpecModal', () => {
   });
 
   it('Add & have Claude write it up says Starting…, disabled, while it adds the spec and starts the write-up', async () => {
-    let created!: (v: unknown) => void;
+    let created!: (v: { spec: Spec }) => void;
     const p = setup({ createSpec: vi.fn(() => new Promise((r) => (created = r))) });
     fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'Nutrition info' } });
     fireEvent.click(writeBtn());

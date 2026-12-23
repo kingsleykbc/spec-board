@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import type { IncomingMessage } from 'node:http';
 import { defineConfig, type Plugin } from 'vite';
@@ -47,8 +48,18 @@ const toServer = (ws: boolean) => ({
   },
 });
 
+/** Lists the files that went into the build, so `npm run build:plugin` can write their licences. */
+const listModules: Plugin = {
+  name: 'specboard-list-modules',
+  apply: 'build',
+  writeBundle(options, bundle) {
+    const files = Object.values(bundle).flatMap((c) => (c.type === 'chunk' ? Object.entries(c.modules).filter(([, m]) => m.renderedLength > 0).map(([id]) => id) : []));
+    fs.writeFileSync(path.join(options.dir!, 'modules.json'), JSON.stringify(files));
+  },
+};
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), trackPort],
+  plugins: [react(), tailwindcss(), trackPort, listModules],
   resolve: { alias: { '@': path.resolve(import.meta.dirname, 'src') } },
   server: {
     proxy: {

@@ -27,7 +27,7 @@ const meta = {
     path: '.specboard/specs/T-105-shopping-list-export/spec.md',
     client: { setAnswers: fn(async (_pid: string, id: string) => ({ hash: 'h2', spec: recipeSpec(id) })) },
     mutate: createMutator(() => Promise.reject(new Error('no default op'))),
-    refresh: fn(async () => undefined),
+    refresh: fn(async (): Promise<void> => undefined),
     toast: fn(),
   },
 } satisfies Meta<typeof Questions>;
