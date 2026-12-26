@@ -176,7 +176,7 @@ describe('ApprovedPermissions', () => {
       await edit('aaaaaaaa', change as (e: { allow: string[]; deny: string[] }) => void);
       const err = await s.get('aaaaaaaa', tmp).catch((e: unknown) => e);
       expect(err).toBeInstanceOf(InvalidApprovalError);
-      expect((err as Error).message).toMatch(/specboard init/);
+      expect((err as Error).message).toMatch(/specboard -- init/);
     });
     it('does not affect other projects', async () => {
       const s = new ApprovedPermissions(approvedFile());
@@ -644,7 +644,7 @@ describe('allowCommand', () => {
     const root = await inited('a4');
     await expect(allowCommand({ rule: 'Bash(*)', root }, io())).rejects.toThrow(/valid/i);
     const other = await project('a5');
-    await expect(allowCommand({ rule: 'Bash(npm run lint:*)', root: other }, io())).rejects.toThrow(/specboard init/);
+    await expect(allowCommand({ rule: 'Bash(npm run lint:*)', root: other }, io())).rejects.toThrow(/specboard -- init/);
   });
 });
 

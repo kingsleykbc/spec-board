@@ -11,7 +11,7 @@ const meta = {
     nextId: 'T-109',
     client: { createSpec: fn(async (_pid: string, b: { title: string }) => ({ spec: { ...recipeSpec('T-107'), id: 'T-109', title: b.title } })) },
     toast: fn(),
-    refresh: fn(async () => undefined),
+    refresh: fn(async (): Promise<void> => undefined),
     onWriteUp: fn(async () => undefined),
     onClose: fn(),
   },

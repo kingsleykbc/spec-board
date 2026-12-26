@@ -13,3 +13,13 @@ The plugin's skills live in `plugin/skills/<name>/SKILL.md`. They are active onc
 - **Story-based tests.** Every component folder has at least one story and one test. Tests render the stories with `composeStories` (the Storybook preview's decorators are set up in `src/test/setup.ts`) and assert with React Testing Library in Vitest: `npm test -w @specboard/web`. `npm run test:stories -w @specboard/web` runs the stories' own checks in a browser.
 - **Hint nesting rule.** `ui/hint` puts a tooltip on an icon-only control. When the control is itself a stateful Radix trigger (a toggle, a switch, a menu trigger styled by `data-state`), that control is the outer `asChild` and `Hint` goes inside it: `<ToggleGroupItem asChild><Hint label="..."><button /></Hint></ToggleGroupItem>`. The other way round, the tooltip's `data-state` replaces the control's.
 - **Visual checks.** `node packages/web/scripts/screens.mjs <folder>` builds the board, opens it on `examples/recipe-box` and saves screenshots of the main screens at 1280 and 375 px wide, light and dark, to compare before and after a change.
+
+## Before you open a pull request
+
+Run `npm test`. If you changed the server, the web app, the guides or a skill, run `npm run build:plugin` and commit the result: it also rewrites `plugin/THIRD-PARTY-NOTICES.md`, the licences of the packages in the bundle. GitHub Actions runs the tests on Windows, macOS and Linux, and checks that the committed bundle matches the source.
+
+By contributing you agree that your work is released under the [MIT licence](LICENSE).
+
+## The website
+
+`site/` is the landing page: plain HTML and CSS with no build step, so open `site/index.html` in a browser to see a change. A push to `main` that touches it publishes it with GitHub Pages.

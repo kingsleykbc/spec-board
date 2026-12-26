@@ -4,11 +4,12 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeNotices } from './third-party-notices.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const plugin = path.join(root, 'plugin');
 
-await build({
+const server = await build({
   entryPoints: [path.join(root, 'packages/server/src/cli.ts')],
   outfile: path.join(plugin, 'bin/specboard.mjs'),
   bundle: true,
@@ -21,13 +22,25 @@ await build({
   },
   minify: false,
   sourcemap: false,
+  metafile: true,
   logLevel: 'info',
 });
 
 const webDist = path.join(root, 'packages/web/dist');
 if (!fs.existsSync(webDist)) throw new Error('packages/web/dist is missing: build the web package first');
 fs.rmSync(path.join(plugin, 'web'), { recursive: true, force: true });
-fs.cpSync(webDist, path.join(plugin, 'web'), { recursive: true });
+const webModules = path.join(webDist, 'modules.json');
+fs.cpSync(webDist, path.join(plugin, 'web'), { recursive: true, filter: (src) => src !== webModules });
+
+fs.copyFileSync(path.join(root, 'LICENSE'), path.join(plugin, 'LICENSE'));
+writeNotices(
+  [
+    ...Object.keys(server.metafile.inputs).map((f) => path.resolve(f)),
+    ...JSON.parse(fs.readFileSync(webModules, 'utf8')),
+    path.join(root, 'node_modules/tailwindcss/index.css'), // its base styles are in the CSS, which isn't a listed module
+  ],
+  path.join(plugin, 'THIRD-PARTY-NOTICES.md'),
+);
 
 fs.writeFileSync(path.join(plugin, 'bin/specboard.cmd'), '@node "%~dp0specboard.mjs" %*\r\n');
 fs.writeFileSync(path.join(plugin, 'bin/specboard'), '#!/bin/sh\nexec node "$(dirname "$0")/specboard.mjs" "$@"\n', { mode: 0o755 });

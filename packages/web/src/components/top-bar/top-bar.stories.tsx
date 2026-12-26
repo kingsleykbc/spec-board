@@ -11,7 +11,7 @@ import { narrow } from '@/stories/narrow-screen';
 
 const projects: SwitcherProject[] = [
   { id: 'p1', name: 'Recipe Box', root: '~/code/recipe-box', progress: { done: 3, total: 9 }, available: true },
-  { id: 'p2', name: 'Spec Board', root: '~/code/claude-spec-board', progress: { done: 0, total: 0 }, available: false },
+  { id: 'p2', name: 'Spec Board', root: '~/code/spec-board', progress: { done: 0, total: 0 }, available: false },
 ];
 
 interface BarProps {

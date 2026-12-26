@@ -1,72 +1,63 @@
 # Spec Board
 
-A local board for the work you give Claude Code. Each piece of work is a spec: a plain Markdown file in your repo. The board shows those files live, and Claude reads and updates the same files.
+**A board for the work you give Claude Code.**
 
-Code and issues: https://github.com/kingsleykbc/claude-spec-board
+Spec Board brings spec-driven development to Claude Code. You agree on a spec first: a Markdown file in your project that you see as a card. Claude builds from it, ticks off subtasks as it goes, and stops for your review before anything counts as done.
 
-## Why
+[Website](https://kingsleykbc.github.io/spec-board/) · [Getting started](docs/guide/getting-started.md) · [Safety](docs/guide/safety.md) · [Changelog](https://github.com/kingsleykbc/spec-board/blob/main/CHANGELOG.md)
 
-Following Claude's plans and progress in a terminal, or in raw Markdown, is hard. Spec Board keeps them readable at a glance:
+## Install
 
-- **To-do, Doing, Review and Done columns**, with urgency, categories and dependencies on every card. Or switch to a **table** of every spec, with its subtasks and token counts.
-- **Milestones for bigger projects.** Group specs that ship together: Project, Milestone, Spec, Subtask. Small projects never need them.
-- **Your files are the only source of truth.** There is no database. Edit a spec on the board, in your editor or through Claude, and the others catch up within about a second.
-- **Claude asks instead of guessing.** Decisions become open questions that you answer on the card.
-- **Each subtask gets a commit and a log,** with the pull request link and an approximate token count when there is one.
-- **A checklist for your review.** The checks only you can do, such as trying a page on your phone, sit under **To review** on the card for you to tick.
-- **Pictures for Claude.** Drop screenshots or sketches into a card's **Attachments** and Claude looks at them when it works on the spec.
-- **Sync with code.** One button (or `/specboard:sync-specs`) brings the board back in line with the code. It shows what it will change and waits for your OK.
-- **Works without background runs.** If Claude can't run in the background for a project, the board shows that Claude isn't connected to it, and its Claude buttons give you the command to paste into your chat instead.
-
-## Install as a plugin
-
-You need [Claude Code](https://code.claude.com/docs) and Node.js 22 or later (the plugin runs its board and token counter with it). In a Claude Code chat:
+You need [Claude Code](https://code.claude.com/docs) and Node.js 22 or later. In a terminal:
 
 ```
-/plugin marketplace add kingsleykbc/claude-spec-board
-/plugin install specboard@spec-board
+claude plugin install specboard --marketplace kingsleykbc/spec-board
 ```
 
-Then open a chat in your project folder (a new project or an existing codebase) and run:
+Then open a Claude chat in your project folder, new or existing, and run:
 
 ```
 /specboard:setup
 ```
 
-Claude looks for plans you already have, asks a few questions, shows the structure it suggests as a tree, and waits for your OK before writing anything. Then it opens the board. You can also just say "set up spec board here".
+Claude looks for plans you already have, asks a few short questions and shows you the specs it would make. Nothing is written until you say OK. Then the board opens in your browser.
 
-To write a spec, or start from an idea:
+On an older Claude Code, or if you'd rather install from a chat, see [Getting started](docs/guide/getting-started.md).
 
-```
-/specboard:create-spec A page where customers can book a time slot
-```
+## What you get
 
-The card appears on the board. Answer its required questions there, press **Run with Claude** to start a background run, or **Copy run command** and paste the command into your chat.
+- **See the whole project at a glance.** To-do, Doing, Review and Done, with urgency, categories and what's blocking what. Or a table of every spec.
+- **Claude asks instead of guessing.** Decisions become questions on the card, and you answer them there.
+- **You check the work before it's done.** Each card lists what to check and how. Pass it, or fail it with a reason and send it back to Claude.
+- **A record of what happened.** Every subtask gets a log, with its commit, the pull request if there is one, and roughly how many tokens it used.
+- **Room for big projects.** Group specs into milestones, or import plans from Spec Kit and OpenSpec.
+- **Your files are the only source of truth.** There's no database and no account. Edit a spec on the board, in your editor or through Claude, and the others catch up within about a second.
 
-## Or from a terminal
+Start work from the board with **Run with Claude**, or copy a command and paste it into your own chat.
 
-You need Node.js 22 or later, git and Claude Code. Spec Board isn't published to npm, so run these from a copy of this repo, with the path of your own project, ideally a git repo:
+## Before you run it on a repo you don't trust
 
-```
-npm install
-npm run specboard -- init "<your project folder>"
-npm run board -- "<your project folder>"
-```
-
-Then open a Claude chat in your project folder and type `/plan-project`. Without the plugin the commands have no `specboard:` prefix, and there are no token counts.
+A run isn't a sandbox: a project's own tests and git hooks run with your permissions. [Safety](docs/guide/safety.md) explains what a run can and can't do.
 
 ## Documentation
 
-- [Getting started](docs/guide/getting-started.md): install the plugin, set up a project, and use the board.
-- [Running a spec](docs/guide/running-specs.md): your Claude chat or the background, tokens, pull request links, sync, archiving, and how to turn background runs on.
-- [Specs and questions](docs/guide/writing-specs.md): the file format, milestones, "Done when", steps for you, To review, attachments, closing steps, and required and optional questions.
-- [Commands](docs/guide/commands.md): every Claude command and terminal command.
-- [Safety](docs/guide/safety.md): what a run can and can't do. Read this before running a repo you don't trust.
+- [Getting started](docs/guide/getting-started.md): install, set up a project and run your first spec.
+- [Using the board](docs/guide/using-the-board.md): views, Simple mode and the Overview.
+- [Running a spec](docs/guide/running-specs.md): your chat or the background, tokens, sync and archiving.
+- [Specs and questions](docs/guide/writing-specs.md): the file format, milestones, questions and To review.
+- [Commands](docs/guide/commands.md): every Claude and terminal command.
+- [Project setup](docs/guide/project-setup.md): what setup does, git, and using Spec Board without the plugin.
+- [Safety](docs/guide/safety.md)
+- [Troubleshooting](docs/guide/troubleshooting.md)
+- [Updating and removing](docs/guide/updating-and-removing.md)
+- [Questions and answers](docs/guide/faq.md)
 
 The board shows these same pages: open the menu under the logo and choose **Documentation**.
 
-The plugin's skills live in `plugin/skills/<name>/SKILL.md`. They are active once the plugin is installed in Claude Code.
-
 ## Contributing
 
-To work on Spec Board itself (repo layout, tests, the plugin bundle and the frontend conventions), see [CONTRIBUTING.md](https://github.com/kingsleykbc/claude-spec-board/blob/main/CONTRIBUTING.md).
+Bug reports and ideas are welcome in [issues](https://github.com/kingsleykbc/spec-board/issues). To work on Spec Board itself, see [CONTRIBUTING.md](https://github.com/kingsleykbc/spec-board/blob/main/CONTRIBUTING.md).
+
+## Licence
+
+[MIT](https://github.com/kingsleykbc/spec-board/blob/main/LICENSE). Spec Board is an independent project, not affiliated with or endorsed by Anthropic.

@@ -118,7 +118,7 @@ describe('RunPanel', () => {
     clip(async () => undefined);
     render(<Running status="permission" lines={[]} end={permission} projectRoot="C:\my projects\app" onDismiss={vi.fn()} onAction={vi.fn()} />);
     const card = within(screen.getByTestId('run-end'));
-    expect(card.getByText('Until Spec Board is published, run it from the Spec Board repo as `npm run specboard -- allow "<rule>" "C:\\my projects\\app"`.')).toBeTruthy();
+    expect(card.getByText('Run `npm run specboard -- allow "<rule>" "C:\\my projects\\app"` from your copy of the Spec Board repo.')).toBeTruthy();
     await act(async () => {
       fireEvent.click(card.getByRole('button', { name: 'Copy rule' }));
     });
@@ -143,7 +143,7 @@ describe('RunPanel', () => {
 
   it('without a project root the note names the path in words', () => {
     setup('permission', permission);
-    expect(screen.getByText('Until Spec Board is published, run it from the Spec Board repo as `npm run specboard -- allow "<rule>" <project path>`.')).toBeTruthy();
+    expect(screen.getByText('Run `npm run specboard -- allow "<rule>" <project path>` from your copy of the Spec Board repo.')).toBeTruthy();
   });
 
   it('the server\'s title and text replace the fallback copy', () => {

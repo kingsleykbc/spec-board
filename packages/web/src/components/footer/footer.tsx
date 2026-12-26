@@ -1,7 +1,7 @@
 import { GithubIcon } from '@/lib/icons';
 
 /** The project on GitHub. */
-export const REPO_URL = 'https://github.com/kingsleykbc/claude-spec-board';
+export const REPO_URL = 'https://github.com/kingsleykbc/spec-board';
 
 const link = 'inline-flex items-center gap-[5px] text-fg2 no-underline hover:text-fg hover:underline';
 

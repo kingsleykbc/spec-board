@@ -41,15 +41,16 @@
     "@types/react": "19.1.13",
     "@types/react-dom": "19.1.9",
     "@vitejs/plugin-react": "5.0.4",
-    "@vitest/browser": "3.2.4",
-    "happy-dom": "18.0.1",
+    "@vitest/browser": "3.2.7",
+    "happy-dom": "21.0.4",
     "playwright": "1.55.1",
     "react-markdown": "10.1.0",
     "remark-gfm": "4.0.1",
     "storybook": "9.1.21",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
-    "vite": "7.3.7",
-    "vitest": "3.2.4"
-  }
+    "vite": "7.3.8",
+    "vitest": "3.2.7"
+  },
+  "license": "MIT"
 }

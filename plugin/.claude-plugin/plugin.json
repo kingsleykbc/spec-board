@@ -1,6 +1,11 @@
 {
   "name": "specboard",
+  "displayName": "Spec Board",
   "version": "0.4.8",
   "description": "Spec Board: plan a project as specs, then run them with Claude Code and follow the work on a board.",
-  "author": { "name": "Kingsley Anyabuike" }
+  "author": { "name": "Kingsley Anyabuike", "url": "https://github.com/kingsleykbc" },
+  "homepage": "https://kingsleykbc.github.io/spec-board/",
+  "repository": "https://github.com/kingsleykbc/spec-board",
+  "license": "MIT",
+  "keywords": ["kanban", "board", "specs", "spec-driven", "planning", "project-management", "review"]
 }

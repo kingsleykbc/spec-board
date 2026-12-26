@@ -45,8 +45,8 @@ describe('the documentation files', () => {
   });
 
   it('don’t claim an npm install works', () => {
-    const readme = DOCS_PAGES[0]!.md;
-    expect(readme).toMatch(/isn't published to npm/);
+    const setup = DOCS_PAGES.find((p) => p.slug === 'project-setup')!.md;
+    expect(setup).toMatch(/isn't published to npm/);
     expect(DOCS_PAGES.flatMap((p) => p.md.split('\n')).filter((l) => /^\s*npx /.test(l))).toEqual([]);
   });
 });

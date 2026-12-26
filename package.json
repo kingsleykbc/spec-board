@@ -1,5 +1,7 @@
 {
   "name": "spec-board",
+  "version": "0.0.0",
+  "license": "MIT",
   "private": true,
   "workspaces": [
     "packages/*"
@@ -14,7 +16,9 @@
     "build:plugin": "npm run build -w @specboard/web && node scripts/build-plugin.mjs"
   },
   "devDependencies": {
+    "@vitest/browser": "3.2.7",
     "esbuild": "0.28.2",
-    "tsx": "4.20.5"
+    "tsx": "4.20.5",
+    "vitest": "3.2.7"
   }
 }

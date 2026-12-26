@@ -1,6 +1,7 @@
 {
   "name": "spec-board",
-  "owner": { "name": "Kingsley Anyabuike" },
+  "description": "Spec Board, a local board for the work you give Claude Code.",
+  "owner": { "name": "Kingsley Anyabuike", "url": "https://github.com/kingsleykbc" },
   "plugins": [
     {
       "name": "specboard",

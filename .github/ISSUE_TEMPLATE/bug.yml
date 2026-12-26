@@ -1,0 +1,36 @@
+name: Something is broken
+description: The board, a command or a run didn't do what it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you saw instead. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Spec Board version
+      description: Run `claude plugin list`, or ask Claude to run `specboard --version`.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Your computer
+      options: [Windows, macOS, Linux]
+    validations:
+      required: true
+  - type: input
+    id: claude
+    attributes:
+      label: Claude Code version
+      description: Run `claude --version`.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error text or run output
+      description: Remove anything private before you paste it.
+      render: text

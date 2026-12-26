@@ -1,6 +1,6 @@
-// Until Spec Board is published, `specboard` isn't on the PATH when run from the repo. Delete the repo wording in M4
-// (see m3-followups.md), as with packages/web/src/lib/prePublish.ts; the callers then keep only their `specboard ...`
-// wording. The plugin's bundle has `specboard` on Claude's PATH, so its wording points at Claude instead.
+// Spec Board isn't on npm, so `specboard` isn't on the PATH when run from a copy of the repo: hints there use the repo's
+// scripts, as in packages/web/src/lib/prePublish.ts. The plugin's bundle has `specboard` on Claude's PATH, so its wording
+// points at Claude instead.
 import { isBundled } from './paths.js';
 
 const projectPath = (root?: string): string => (root ? `"${root}"` : '<project path>');
@@ -9,7 +9,7 @@ const projectPath = (root?: string): string => (root ? `"${root}"` : '<project p
 export const initHint = (root?: string, bundled = isBundled()): string =>
   bundled
     ? `Ask Claude to run /specboard:setup, or to run \`specboard init --yes --no-skills --runs yes ${projectPath(root)}\`.`
-    : `Run \`specboard init\` in a terminal. Until Spec Board is published, run it from the Spec Board repo as \`npm run specboard -- init ${projectPath(root)}\`.`;
+    : `Run \`npm run specboard -- init ${projectPath(root)}\` from your copy of the Spec Board repo.`;
 
 /** How to open the board, for CLI output. */
 export const boardCommand = (root: string, bundled = isBundled()): string => (bundled ? `specboard ${projectPath(root)}` : `npm run board -- ${projectPath(root)}`);
