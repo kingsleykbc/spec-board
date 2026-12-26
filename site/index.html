@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec Board: a board for the work you give Claude Code</title>
+<meta name="description" content="Spec-driven development for Claude Code. Agree on a spec, see it as a card, let Claude build it, and check the work before it counts as done. Free and open source.">
+<link rel="canonical" href="https://kingsleykbc.github.io/spec-board/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spec Board">
+<meta property="og:title" content="A board for the work you give Claude Code">
+<meta property="og:description" content="Agree on a spec, see it as a card, let Claude build it, and check the work before it counts as done. Free and open source.">
+<meta property="og:url" content="https://kingsleykbc.github.io/spec-board/">
+<meta property="og:image" content="https://kingsleykbc.github.io/spec-board/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spec Board: a board for the work you give Claude Code">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f5f2">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="copy.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="todo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></symbol>
+  <symbol id="doing" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="review" viewBox="0 0 24 24"><path d="M12 2.5 21.5 12 12 21.5 2.5 12Z"/></symbol>
+  <symbol id="done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5Z"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></symbol>
+  <symbol id="table" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v14c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-14C17 4.5 14 5 12 6.5Z"/><path d="M12 6.5v14"/></symbol>
+  <symbol id="pie" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 1 1 10 3.5V14Z"/><path d="M14 3.5A9 9 0 0 1 20.5 10H14Z"/></symbol>
+  <symbol id="image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m4 17 5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="8.5" r="1.2"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="pr" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="19" r="2.2"/><path d="M6 7.5v9M11 5h4a3 3 0 0 1 3 3v8.5"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M9 7H7a5 5 0 0 0 0 10h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></symbol>
+</svg>
+
+<header class="site-header wrap">
+  <a class="brand" href="#top"><img src="logo.svg" alt="" width="38" height="38">Spec Board</a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="https://github.com/kingsleykbc/spec-board/blob/main/docs/guide/getting-started.md">Docs</a>
+    <a href="https://github.com/kingsleykbc/spec-board">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <h1>A board for the work you give Claude Code</h1>
+    <p class="lead">Spec Board brings spec-driven development to Claude Code. You agree on a spec first: a Markdown file in your project that you see as a card. Claude builds from it and keeps it up to date.</p>
+    <div class="install">
+      <code>claude plugin install specboard --marketplace kingsleykbc/spec-board</code>
+      <button type="button" data-copy="claude plugin install specboard --marketplace kingsleykbc/spec-board" hidden>Copy</button>
+    </div>
+    <p class="fine">Free and open source. Run it in a terminal with Claude Code and Node.js 22 or later installed.</p>
+
+    <div class="picture">
+      <!-- The whole dashboard, simplified, with the nine specs of a sample project. -->
+      <div class="dash-wide" role="img" aria-label="The Spec Board dashboard for a sample project called Recipe Box. Nine specs sit in four columns: To-do, Doing, Review and Done.">
+        <div class="dash">
+          <div class="dash-top">
+            <img src="logo.svg" alt="" width="28" height="28"><strong>Spec Board</strong><svg class="i s13 faint"><use href="#down"/></svg>
+            <span class="rule"></span><span class="online"></span><strong>Recipe Box</strong><span class="mono">3/9 done</span><svg class="i s13 faint"><use href="#down"/></svg>
+            <span class="push"></span>
+            <span class="tool"><svg class="i s14"><use href="#book"/></svg>References</span><span class="tool"><svg class="i s14"><use href="#pie"/></svg>Overview</span>
+            <span class="switch-label"><span class="switch"></span>Simple mode</span>
+            <span class="tool"><svg class="i s14"><use href="#list"/></svg>Logs</span>
+          </div>
+          <div class="dash-filters">
+            <span class="views"><span class="on"><svg class="i s14"><use href="#grid"/></svg></span><span><svg class="i s14 faint"><use href="#table"/></svg></span></span>
+            <span class="milestone">All milestones<svg class="i s12 faint"><use href="#down"/></svg></span>
+            <span class="tool soft">Category<svg class="i s12 faint"><use href="#down"/></svg></span><span class="tool soft">Urgency<svg class="i s12 faint"><use href="#down"/></svg></span>
+            <span class="tool soft"><span class="switch"></span>Blocked only</span>
+            <span class="push"></span>
+            <span class="count amber">1 to review</span><span class="count amber">2 questions for you</span><span class="count pink">2 blocked</span>
+          </div>
+          <div class="dash-cols">
+            <div class="col">
+              <div class="col-head todo"><svg class="i s14"><use href="#todo"/></svg>To-do<span class="mono">4</span></div>
+              <div class="spec"><div class="spec-top"><span class="mono">T-105</span><span class="push"></span><span class="blocked">! Blocked</span><b class="dots">···</b></div><strong>Recipe ratings</strong><p>Let people rate a recipe and see its average score.</p><div class="line"><span class="chip be">Backend</span><span class="push"></span><span class="urg high">High</span></div><div class="line"><span class="prog" style="--p: 0%">0/4</span><span class="push"></span><span class="view">View</span></div></div>
+              <div class="spec"><div class="spec-top"><span class="mono">T-106</span><span class="push"></span><b class="dots">···</b></div><strong>User accounts</strong><p>Sign up, sign in and keep recipes private.</p><div class="line"><span class="chip be">Backend</span><span class="push"></span><span class="urg urgent">Urgent</span></div><span class="needed">needed by <span class="mono">T-108</span></span><div class="line"><span class="prog" style="--p: 0%">0/6</span><span class="push"></span><span class="view">View</span></div></div>
+              <div class="spec"><div class="spec-top"><span class="mono">T-107</span><span class="push"></span><b class="dots">···</b></div><strong>Dark mode</strong><p>A dark theme that follows the computer’s setting.</p><div class="line"><span class="chip fe">Frontend</span><span class="push"></span><span class="urg low">Low</span></div><div class="line"><span class="prog" style="--p: 0%">0/3</span><span class="push"></span><span class="view">View</span></div></div>
+              <div class="spec"><div class="spec-top"><span class="mono">T-108</span><span class="push"></span><span class="blocked">! Blocked</span><b class="dots">···</b></div><strong>Share a recipe link</strong><p>A public page for any recipe its owner shares.</p><div class="line"><span class="chip fe">Frontend</span><span class="push"></span><span class="urg medium">Medium</span></div><div class="line"><span class="prog" style="--p: 0%">0/4</span><span class="push"></span><span class="view">View</span></div></div>
+            </div>
+            <div class="col">
+              <div class="col-head doing"><svg class="i s14"><use href="#doing"/></svg>Doing<span class="mono">1</span></div>
+              <div class="spec"><div class="spec-top"><span class="mono">T-104</span><span class="push"></span><b class="dots">···</b></div><strong>Meal planner calendar</strong><p>A weekly calendar where recipes can be dragged onto days.</p><div class="line"><span class="chip fe">Frontend</span><span class="push"></span><span class="urg high">High</span></div><div class="note doing">Claude is working on step 3</div><div class="line"><span class="prog" style="--p: 40%">2/5</span><span class="push"></span><span class="view">View</span></div></div>
+            </div>
+            <div class="col needs-you">
+              <div class="col-head review"><svg class="i s14"><use href="#review"/></svg>Review<span class="mono">1</span><em>Needs you</em></div>
+              <div class="spec"><div class="spec-top"><span class="mono">T-103</span><span class="push"></span><b class="dots">···</b></div><strong>Search &amp; filters</strong><p>Full-text search over titles and ingredients, plus filters.</p><div class="line"><span class="chip fe">Frontend</span><span class="chip be">Backend</span><span class="push"></span><span class="urg high">High</span></div><div class="note review"><svg class="i s13"><use href="#review"/></svg>Waiting on your review</div><div class="line"><span class="prog" style="--p: 100%">6/6</span><span class="reviewed">Reviewed 0/2</span><span class="push"></span><span class="view">View</span></div></div>
+            </div>
+            <div class="col">
+              <div class="col-head done"><svg class="i s14"><use href="#done"/></svg>Done<span class="mono">3</span></div>
+              <div class="spec"><div class="spec-top"><span class="mono">T-102</span><span class="push"></span><b class="dots">···</b></div><strong>Add recipe form</strong><p>A form for ingredients, steps and an optional photo.</p><div class="line"><span class="chip fe">Frontend</span><span class="push"></span><span class="urg high">High</span></div><div class="line"><span class="prog" style="--p: 100%">5/5</span><span class="push"></span><span class="view">View</span></div></div>
+              <div class="spec"><div class="spec-top"><span class="mono">T-101</span><span class="push"></span><b class="dots">···</b></div><strong>Recipe list page</strong><p>A grid of saved recipes with photo, cook time and tags.</p><div class="line"><span class="chip fe">Frontend</span><span class="push"></span><span class="urg high">High</span></div><div class="line"><span class="prog" style="--p: 100%">4/4</span><span class="push"></span><span class="view">View</span></div></div>
+              <div class="spec"><div class="spec-top"><span class="mono">T-100</span><span class="push"></span><b class="dots">···</b></div><strong>Project setup</strong><p>The app, its database and the first tests.</p><div class="line"><span class="chip be">Backend</span><span class="push"></span><span class="urg medium">Medium</span></div><div class="line"><span class="prog" style="--p: 100%">3/3</span><span class="push"></span><span class="view">View</span></div></div>
+            </div>
+          </div>
+          <span class="add"><svg class="i s16"><use href="#plus"/></svg>Add new spec</span>
+        </div>
+      </div>
+
+      <!-- Phones: the same project as one thin column, with nothing to scroll sideways. -->
+      <div class="dash-phone" role="img" aria-label="The Spec Board dashboard for a sample project called Recipe Box, with specs under To-do, Doing, Review and Done.">
+        <div class="phone-top"><img src="logo.svg" alt="" width="26" height="26"><strong>Recipe Box</strong><span class="push"></span><span class="mono">3/9 done</span></div>
+        <div class="phone-body">
+          <div class="phone-counts"><span class="count amber">1 to review</span><span class="count amber">2 questions for you</span></div>
+          <div class="col"><div class="col-head todo"><svg class="i s14"><use href="#todo"/></svg>To-do<span class="mono">4</span><span class="push"></span><small>2 more</small></div>
+            <div class="spec"><div class="line"><strong>Recipe ratings</strong><span class="push"></span><span class="blocked">! Blocked</span></div></div>
+            <div class="spec"><div class="line"><strong>User accounts</strong><span class="push"></span><span class="urg urgent">Urgent</span></div></div></div>
+          <div class="col"><div class="col-head doing"><svg class="i s14"><use href="#doing"/></svg>Doing<span class="mono">1</span></div>
+            <div class="spec"><div class="line"><strong>Meal planner calendar</strong><span class="push"></span><span class="prog" style="--p: 40%">2/5</span></div><div class="note doing">Claude is working on step 3</div></div></div>
+          <div class="col needs-you"><div class="col-head review"><svg class="i s14"><use href="#review"/></svg>Review<span class="mono">1</span><em>Needs you</em></div>
+            <div class="spec"><div class="line"><strong>Search &amp; filters</strong><span class="push"></span><span class="prog" style="--p: 100%">6/6</span></div></div></div>
+          <div class="col"><div class="col-head done"><svg class="i s14"><use href="#done"/></svg>Done<span class="mono">3</span><span class="push"></span><small>2 more</small></div>
+            <div class="spec"><div class="line"><strong>Add recipe form</strong><span class="push"></span><span class="prog" style="--p: 100%">5/5</span></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits wrap">
+    <h2>Follow the whole project without reading every spec</h2>
+    <div class="benefit-grid">
+      <article class="benefit">
+        <div class="art" aria-hidden="true">
+          <div class="row">Recipe ratings<span class="push"></span><span class="tag todo">2 questions</span></div>
+          <div class="row">Meal planner calendar<span class="push"></span><span class="tag doing">2 of 5</span></div>
+          <div class="row">Search &amp; filters<span class="push"></span><span class="tag review">Your review</span></div>
+        </div>
+        <div class="words"><h3>Less to read</h3><p>Each spec is a card with its status, its progress and what it needs from you. Open it only when you want the detail.</p></div>
+      </article>
+      <article class="benefit">
+        <div class="art" aria-hidden="true">
+          <div class="resources"><span><svg class="i s15"><use href="#image"/></svg>calendar-sketch.png</span><span><svg class="i s15"><use href="#file"/></svg>docs/design.md</span><span><svg class="i s15"><use href="#pr"/></svg>Pull request 12</span><span><svg class="i s15"><use href="#link"/></svg>Depends on T-101</span></div>
+        </div>
+        <div class="words"><h3>Everything linked in one place</h3><p>Attach sketches and screenshots, point Claude at your project’s documents, and set which cards depend on others. Logs link to the pull request.</p></div>
+      </article>
+      <article class="benefit">
+        <div class="art" aria-hidden="true">
+          <div class="overview"><div><small>OVERVIEW</small><strong>Recipe Box</strong><span>Search is ready for you to check.</span></div>
+            <svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="25" fill="none" stroke="#dcd8d3" stroke-width="6"/><circle cx="31" cy="31" r="25" fill="none" stroke="#2f8f52" stroke-width="6" stroke-linecap="round" stroke-dasharray="52.4 157.1" transform="rotate(-90 31 31)"/><text x="31" y="36" text-anchor="middle">3/9</text></svg></div>
+          <div class="tallies"><span class="todo"><svg class="i s12"><use href="#todo"/></svg>To-do<b>4</b></span><span class="doing"><svg class="i s12"><use href="#doing"/></svg>Doing<b>1</b></span><span class="review"><svg class="i s12"><use href="#review"/></svg>Review<b>1</b></span><span class="done"><svg class="i s12"><use href="#done"/></svg>Done<b>3</b></span></div>
+        </div>
+        <div class="words"><h3>The whole project on one page</h3><p>The Overview shows how much is done, what’s blocked and a short summary that Claude writes. Export it as Markdown to share it.</p></div>
+      </article>
+      <article class="benefit">
+        <div class="art" aria-hidden="true">
+          <div class="row">Week grid with meal slots<span class="push"></span><span class="mono">~18k</span></div>
+          <div class="row">Drag a recipe onto a day<span class="push"></span><span class="mono">~31k</span></div>
+          <div class="row">This spec so far<span class="push"></span><span class="mono">~49k tokens</span></div>
+        </div>
+        <div class="words"><h3>Token use in check</h3><p>A run works from one spec, so Claude doesn’t need your whole plan to start. You can see roughly what each subtask used.</p></div>
+      </article>
+      <article class="benefit">
+        <div class="art" aria-hidden="true">
+          <div><span class="run"><svg class="i s16"><use href="#play"/></svg>Run with Claude</span></div>
+          <div class="row">Claude is working on step 3<span class="push"></span><span class="tag doing">Doing</span></div>
+        </div>
+        <div class="words"><h3>Connected to Claude Code</h3><p>Start, watch and stop a run from the card, or work in your own chat. Both update the same board.</p></div>
+      </article>
+      <article class="benefit">
+        <div class="art" aria-hidden="true">
+          <div class="row">Basics<span class="push"></span><span class="mono">2/3</span></div>
+          <div class="row">Planning<span class="push"></span><span class="mono">1/4</span></div>
+          <div class="row">Sharing<span class="push"></span><span class="mono">0/2</span></div>
+        </div>
+        <div class="words"><h3>Room for big projects</h3><p>Group specs into milestones and look at one at a time. Small projects can skip them.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <div id="how">
+    <section class="band todo">
+      <div class="wrap">
+        <div class="band-words">
+          <div class="stage"><svg class="i s20"><use href="#todo"/></svg>To-do</div>
+          <h2>Start with an idea, or the plan you already have</h2>
+          <p>Run <code>/specboard:setup</code> in any project. Claude finds existing plans, asks a few short questions, then shows you the whole structure before it writes anything.</p>
+          <p class="more">When something is your decision, Claude puts a question on the card and suggests an answer.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head">T-105 Recipe ratings<span>Recipe Box, 2 questions</span></div>
+          <div class="question"><strong>How should people rate a recipe?</strong><div class="answers"><span class="btn picked">Five stars</span><span class="btn">Thumbs up</span><span class="btn">Score out of 10</span></div></div>
+          <div class="question"><strong>Can they change their rating later?</strong><div class="answers"><span class="btn picked">Yes</span><span class="btn">No</span><small>Claude suggests Yes</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band doing">
+      <div class="wrap">
+        <div class="band-words">
+          <div class="stage"><svg class="i s20"><use href="#doing"/></svg>Doing</div>
+          <h2>Watch Claude work, one subtask at a time</h2>
+          <p>Press <strong>Run with Claude</strong> to start it in the background, or copy the command into your own chat. The card updates as each step lands.</p>
+          <p class="more">In a git project, every subtask gets its own commit and a short log of what changed.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head">T-104 Meal planner calendar<span>2 of 5 done</span></div>
+          <ul class="subtasks">
+            <li class="ticked"><i><svg class="i s12"><use href="#check"/></svg></i>Week grid with meal slots<span class="mono">7c1e04b</span></li>
+            <li class="ticked"><i><svg class="i s12"><use href="#check"/></svg></i>Drag a recipe onto a day<span class="mono">e92ab51</span></li>
+            <li><i></i>Save planned meals<span class="tag doing">In progress</span></li>
+            <li><i></i>Previous and next week</li>
+            <li><i></i>Keyboard support</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="band review">
+      <div class="wrap">
+        <div class="band-words">
+          <div class="stage"><svg class="i s20"><use href="#review"/></svg>Review</div>
+          <h2>Nothing is done until you’ve checked it</h2>
+          <p>Claude stops here. It leaves you a short list of things to try, with the steps and what you should see. Ticking them and moving the card to Done is up to you.</p>
+          <p class="more">Fail one, say what went wrong, and Claude fixes it and sends the card back.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head">To review<span>0 of 2 checked</span></div>
+          <div class="check">
+            <div class="check-top"><div><strong>Type a few letters into the search box</strong><span>Expected: only matching recipes stay in the list.</span></div><span class="how-to"><svg class="i s15"><use href="#list"/></svg>How to check<svg class="i s13"><use href="#up"/></svg></span></div>
+            <ol><li>Run <code>npm run dev</code> in the project folder.</li><li>Open the recipes page.</li><li>Type “pasta” into the Search box.</li></ol>
+            <div class="answers"><span class="btn pass"><svg class="i s16"><use href="#check"/></svg>Pass</span><span class="btn fail"><svg class="i s16"><use href="#cross"/></svg>Fail</span></div>
+          </div>
+          <div class="check"><div class="check-top"><div><strong>Clear the search box</strong><span>Expected: every recipe comes back.</span></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band done">
+      <div class="wrap">
+        <div class="band-words">
+          <div class="stage"><svg class="i s20"><use href="#done"/></svg>Done</div>
+          <h2>The record stays with your code</h2>
+          <p>A spec is a plain file you can read, edit and commit. Change it on the board, in your editor or through Claude, and the others catch up in about a second.</p>
+          <p class="more">If the code and the board drift apart, Sync compares them, shows you what it would change and waits for your OK.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head path">.specboard/specs/T-103-search-and-filters/spec.md</div>
+<pre tabindex="0" aria-label="An example spec file"><i>---</i>
+id: T-103
+title: "Search &amp; filters"
+status: <mark>done</mark>
+milestone: Basics
+<i>---</i>
+
+<b>## Subtasks</b>
+
+- [x] 1. Search index on titles
+- [x] 2. Search input with debounce
+- [x] 3. Tag filter
+- [x] 4. Cook time filter</pre>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="facts wrap">
+    <h2>Before you install</h2>
+    <div class="fact-grid">
+      <div><h3>It runs on your machine</h3><p>The board is a local page in your browser. There is no Spec Board account, server or database.</p></div>
+      <div><h3>It uses your Claude plan</h3><p>Runs go through your own Claude Code and count towards its usage.</p></div>
+      <div><h3>It isn’t a sandbox</h3><p>Your project’s tests run with your permissions, so only run projects you trust. <a href="https://github.com/kingsleykbc/spec-board/blob/main/docs/guide/safety.md">Read the safety page</a>.</p></div>
+      <div><h3>It works with old projects</h3><p>Point it at an existing codebase, or import plans from Spec Kit, OpenSpec or your own Markdown.</p></div>
+      <div><h3>Git is optional</h3><p>With git you get a commit per subtask. Without it, each log lists the files that changed.</p></div>
+      <div><h3>It’s easy to remove</h3><p>Everything it writes in your project goes in one folder, .specboard. Delete that and uninstall the plugin.</p></div>
+    </div>
+  </section>
+</main>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>Put your next project on a board</h2>
+    <div class="install">
+      <code>claude plugin install specboard --marketplace kingsleykbc/spec-board</code>
+      <button type="button" data-copy="claude plugin install specboard --marketplace kingsleykbc/spec-board" hidden>Copy</button>
+    </div>
+    <p>Then open Claude Code in your project folder and run <code>/specboard:setup</code>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Made by Kingsley Anyabuike. Spec Board is an independent project, not affiliated with or endorsed by Anthropic.</p>
+    <a href="https://github.com/kingsleykbc/spec-board">GitHub</a>
+    <a href="https://github.com/kingsleykbc/spec-board/issues">Report a problem</a>
+  </div>
+</footer>
+</body>
+</html>

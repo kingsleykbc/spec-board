@@ -19,3 +19,7 @@ The plugin's skills live in `plugin/skills/<name>/SKILL.md`. They are active onc
 Run `npm test`. If you changed the server, the web app, the guides or a skill, run `npm run build:plugin` and commit the result: it also rewrites `plugin/THIRD-PARTY-NOTICES.md`, the licences of the packages in the bundle. GitHub Actions runs the tests on Windows, macOS and Linux, and checks that the committed bundle matches the source.
 
 By contributing you agree that your work is released under the [MIT licence](LICENSE).
+
+## The website
+
+`site/` is the landing page: plain HTML and CSS with no build step, so open `site/index.html` in a browser to see a change. A push to `main` that touches it publishes it with GitHub Pages.

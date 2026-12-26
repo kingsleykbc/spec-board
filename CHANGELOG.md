@@ -10,6 +10,7 @@ The first public release.
 - MIT licence, and the licences of every package the plugin includes.
 - Updated the web server and process libraries that ship in the plugin, to versions with no known security problems.
 - Install with one command from a terminal.
+- A website: https://kingsleykbc.github.io/spec-board/
 - A shorter Getting started, and new guide pages: Using the board, Project setup, Troubleshooting, Updating and removing, and Questions and answers.
 
 ## Before 1.0
